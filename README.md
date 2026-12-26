@@ -34,7 +34,7 @@ The compiled files do not run directly on Windows or macOS.
 ## Setup
 
 ```bash
-git clone [REPOSITORY URL]
+git clone https://github.com/prakarsh68/BiRel-PGNet.git
 cd BiRel-PGNet
 python -m venv .venv
 source .venv/bin/activate
@@ -68,18 +68,30 @@ Choose **Run All**. The notebook prints the patch-level and image-level reports,
 | Image-level weighted precision (%) | 92.62 |
 | Image-level weighted recall (%) | 92.50 |
 | Image-level weighted F1 (%) | 92.49 |
-| Weighted ROC-AUC (one-vs-rest) | 0.9944 |
+| Macro ROC-AUC (one-vs-rest) | 0.9945 |
 
 Very small differences can occur between GPUs and library versions.
 
-The paper also reports results on the Imagine dataset and on transformed Forchheim images (noise, JPEG, resizing, WhatsApp). This release does not reproduce those; for Imagine, only the image lists are provided.
+## Imagine results (67 devices, reported in the paper)
 
-## Evaluation protocol
+| Metric | Value |
+|---|---|
+| Test images | 744 |
+| Patch-level accuracy (%) | 78.97 |
+| Image-level accuracy (%) | 80.24 |
+| Image-level weighted precision (%) | 81.95 |
+| Image-level weighted recall (%) | 80.24 |
+| Image-level weighted F1 (%) | 79.64 |
+| Weighted ROC-AUC (one-vs-rest) | 0.9797 |
+
+These values are copied from the paper. The notebook does not compute them, because the Imagine weights are not included; only the image lists are provided (1742 training and 744 test images). The paper's results on transformed Forchheim images (noise, JPEG, resizing, WhatsApp) are also not reproduced here.
+
+## Evaluation protocol (Forchheim)
 
 - **Split:** 2691 training images and 1160 test images, with no image in both. All 27 cameras appear in both sets.
 - **Patches:** each image is center-cropped to a multiple of 64 pixels and divided into non-overlapping 64×64 patches. The 100 with the highest quality score are used.
 - **Image-level label:** majority vote over the 100 patch predictions.
-- **ROC-AUC:** support-weighted, one-vs-rest, calculated from the mean patch probabilities.
+- **ROC-AUC:** one-vs-rest, calculated from the mean patch probabilities. The notebook prints the macro average (0.9945); the paper reports the support-weighted average (0.9944).
 - **Checkpoint selection:** the released checkpoint is the training epoch with the highest patch-level accuracy on the test split. No separate validation split was used.
 
 ## Model size and speed
