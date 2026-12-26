@@ -1,6 +1,6 @@
 # BiRel-PGNet
 
-Evaluation code and trained weights for **"BiRel-PGNet: A Bi-Relational Patch Graph Network for Source Camera Identification"** by Prakarsh Awasthi and Vishwas Rathi, submitted to *IEEE Signal Processing Letters*.
+Evaluation code and trained weights for **"BiRel-PGNet: A Bi-Relational Patch Graph Network for Source Camera Identification"** by Prakarsh Awasthi and Vishwas Rathi.
 
 This repository reproduces the results reported for the original images of the Forchheim Image Database. The model and patch-selection code are provided in **compiled form only** (`custom_layers.*.so`); training code is not included.
 
