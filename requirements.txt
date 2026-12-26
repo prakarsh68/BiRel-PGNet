@@ -1,0 +1,13 @@
+torch>=2.1
+torchvision>=0.16
+timm>=1.0
+numpy
+pandas
+pillow
+opencv-python-headless
+scikit-learn
+matplotlib
+seaborn
+tqdm
+gdown
+notebook
