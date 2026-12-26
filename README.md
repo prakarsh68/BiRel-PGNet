@@ -84,7 +84,7 @@ Very small differences can occur between GPUs and library versions.
 | Image-level weighted F1 (%) | 79.64 |
 | Weighted ROC-AUC (one-vs-rest) | 0.9797 |
 
-These values are copied from the paper. The notebook does not compute them, because the Imagine weights are not included; only the image lists are provided (1742 training and 744 test images). The paper's results on transformed Forchheim images (noise, JPEG, resizing, WhatsApp) are also not reproduced here.
+These values are copied from the paper. The notebook does not compute them, because the Imagine weights are not included; only the image lists are provided (1742 training and 744 test images).
 
 ## Evaluation protocol (Forchheim)
 
@@ -102,23 +102,19 @@ These values are copied from the paper. The notebook does not compute them, beca
 
 Values are from the paper, which used an NVIDIA RTX 5050 Laptop GPU.
 
-## Citation
+## Scope
 
-```bibtex
-@unpublished{awasthi_birelpgnet,
-  author = {Awasthi, Prakarsh and Rathi, Vishwas},
-  title  = {{BiRel-PGNet}: A Bi-Relational Patch Graph Network for Source Camera Identification},
-  note   = {Submitted to IEEE Signal Processing Letters}
-}
-```
+The current evaluation notebook covers only the main results on the original Forchheim images. The paper also includes the following experiments, which are not part of the notebook:
 
-If you use the dataset, please also cite B. Hadwiger and C. Riess, "The Forchheim Image Database for Camera Identification in the Wild", 2021, [doi:10.1007/978-3-030-68780-9_40](https://doi.org/10.1007/978-3-030-68780-9_40).
+- **Imagine:** the main evaluation, whose results are listed above for reference
+- **Ablation studies (Forchheim and Imagine):** visual and spatial features, and the number of BiRel blocks
+- **Robustness (Forchheim only):** Gaussian noise, JPEG compression, resizing and WhatsApp processing
 
-## Licence and contact
+## License
 
-Copyright (C) 2026 Prakarsh Awasthi and Vishwas Rathi. Released under the GNU General Public License v3.0; see `LICENSE`.
+This repository is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for the full license text. Third-party dependencies and datasets remain subject to their own licenses and terms.
 
-For questions, contact:
+## Authors
 
-- Prakarsh Awasthi, SRM Institute of Science and Technology: awasthiprakarsh06@gmail.com
-- Vishwas Rathi, National Institute of Technology Kurukshetra: vishwas@nitkkr.ac.in
+- Prakarsh Awasthi, SRM Institute of Science and Technology, Chennai, India (awasthiprakarsh06@gmail.com)
+- Vishwas Rathi, National Institute of Technology Kurukshetra, India (vishwas@nitkkr.ac.in)
