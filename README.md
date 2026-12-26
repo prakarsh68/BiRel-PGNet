@@ -69,7 +69,7 @@ Both datasets are split about 70% for training and 30% for testing, and no image
 
 ### Public dataset links
 
-- Forchheim dataset: <!-- add link here -->
+- Forchheim dataset: [Forchheim Image Database](https://faui1-files.cs.fau.de/public/mmsec/datasets/fodb/)
 - Imagine dataset: [Imagine](https://kisi.pcz.pl/imagine/)
 
 ## Download the model and Forchheim images
